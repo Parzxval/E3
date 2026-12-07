@@ -19,3 +19,9 @@ Criterion: Choose whichever looks the friendliest at a smaller size.
 
 - Gradient: the face goes from yellow at the top to orange at the bottom.
 - Bézier curve: a big, curved smile.
+
+## Decision
+
+- Branch A, the freckles expression, was chosen.
+- I think the freckles read the friendliest at a smaller size than the hat which doesnt convey much friendliness and the smile which is friendly but larger, so not at a smaller size.
+- B and C stay unmerged on their branches.
