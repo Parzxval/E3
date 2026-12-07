@@ -1,3 +1,7 @@
+// @deno-types="./asset-url.d.ts"
+import hatUrl from "./assets/hat.png?no-inline";
+// @deno-types="./asset-url.d.ts"
+import starUrl from "./assets/star.svg?no-inline";
 const portrait = document.querySelector<HTMLDivElement>("#portrait")!;
 const spin = document.querySelector<HTMLButtonElement>("#spin")!;
 
@@ -5,7 +9,10 @@ const spin = document.querySelector<HTMLButtonElement>("#spin")!;
 const face = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 face.setAttribute("viewBox", "0 0 200 200");
 face.setAttribute("role", "img");
-face.setAttribute("aria-label", "A neutral face");
+face.setAttribute(
+  "aria-label",
+  "A face wearing a party hat with a star sticker on one cheek",
+);
 
 const head = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
 head.setAttribute("cx", "100");
@@ -60,7 +67,29 @@ mouth.setAttribute("stroke-linecap", "round");
 face.append(mouth);
 
 portrait.append(face);
+// hat.png: self-drawn in MS Paint (new version)
+const hatImage = document.createElementNS(
+  "http://www.w3.org/2000/svg",
+  "image",
+);
+hatImage.setAttribute("href", hatUrl);
+hatImage.setAttribute("x", "77.5");
+hatImage.setAttribute("y", "0");
+hatImage.setAttribute("width", "45");
+hatImage.setAttribute("height", "60");
+face.append(hatImage);
 
+// star.svg: own start drawing in paint converted to svg using svgconverter (picsvg.com)
+const starImage = document.createElementNS(
+  "http://www.w3.org/2000/svg",
+  "image",
+);
+starImage.setAttribute("href", starUrl);
+starImage.setAttribute("x", "122");
+starImage.setAttribute("y", "98");
+starImage.setAttribute("width", "24");
+starImage.setAttribute("height", "24");
+face.append(starImage);
 spin.addEventListener("click", () => {
   // Restart rather than accumulate simultaneous animations on repeated clicks.
   for (const animation of face.getAnimations()) animation.cancel();
