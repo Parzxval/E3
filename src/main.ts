@@ -6,7 +6,7 @@ function buildFace(): SVGSVGElement {
   const face = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   face.setAttribute("viewBox", "0 0 200 200");
   face.setAttribute("role", "img");
-  face.setAttribute("aria-label", "A neutral face");
+  face.setAttribute("aria-label", "A freckled, happy face");
 
   const head = document.createElementNS(
     "http://www.w3.org/2000/svg",
@@ -62,6 +62,25 @@ function buildFace(): SVGSVGElement {
   mouth.setAttribute("stroke-width", "4");
   mouth.setAttribute("stroke-linecap", "round");
   face.append(mouth);
+  const freckleCenters: [number, number][] = [
+    [72, 108],
+    [128, 108],
+  ];
+  for (const [cx, cy] of freckleCenters) {
+    for (let i = 0; i < 60; i++) {
+      const angle = i * 2.4;
+      const r = Math.sqrt(i / 60);
+      const dot = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle",
+      );
+      dot.setAttribute("cx", String(cx + Math.cos(angle) * r * 18));
+      dot.setAttribute("cy", String(cy + Math.sin(angle) * r * 10));
+      dot.setAttribute("r", String(1.5 + (i % 3) * 0.5));
+      dot.setAttribute("fill", "#a0522d");
+      face.append(dot);
+    }
+  }
   return face;
 }
 
